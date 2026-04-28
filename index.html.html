@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uday Sai Ram Madala — Security Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#06040f;
+  --surface:#0b0818;
+  --card:#0f0b1e;
+  --border:#2a1f4e;
+  --border2:#3d2d6e;
+  --v:#a855f7;
+  --v2:#7c3aed;
+  --v3:#c084fc;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --text:#e2d9f3;
+  --muted:#8b6faa;
+  --faint:#4a3570;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;font-size:16px;line-height:1.6;}
+
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(168,85,247,0.012) 3px,rgba(168,85,247,0.012) 4px);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(6,4,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 24px;}
+.nav-logo{font-family:'Orbitron',monospace;font-size:11px;color:var(--v3);letter-spacing:0.22em;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.12em;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--v);transform:scaleX(0);transition:transform .2s;}
+.nav-links a:hover{color:var(--v3);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{font-family:'Share Tech Mono',monospace;font-size:11px;padding:8px 20px;border:1px solid var(--v);color:var(--v3);text-decoration:none;letter-spacing:0.1em;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);background:rgba(168,85,247,0.08);transition:all .2s;}
+.nav-cta:hover{background:rgba(168,85,247,0.22);}
+
+/* HERO — always single column, centered */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 80px;z-index:10;text-align:center;}
+.hero-inner{max-width:800px;width:100%;}
+
+.hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:0.22em;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--cyan);}
+
+.hero-name{font-family:'Orbitron',monospace;font-size:clamp(32px,7vw,72px);font-weight:900;line-height:1.05;margin-bottom:8px;letter-spacing:0.02em;}
+.hero-name .l1{color:var(--text);}
+.hero-name .l2{color:var(--v3);text-shadow:0 0 50px rgba(192,132,252,0.35);}
+
+/* glitch */
+.glitch{position:relative;display:inline-block;}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;}
+.glitch::before{color:var(--cyan);animation:ga 7s infinite;clip-path:polygon(0 15%,100% 15%,100% 35%,0 35%);}
+.glitch::after{color:var(--pink);animation:gb 7s infinite;clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);}
+@keyframes ga{0%,93%,100%{transform:translate(0)}94%{transform:translate(-4px,1px)}95%{transform:translate(3px,-1px)}97%{transform:translate(0)}}
+@keyframes gb{0%,93%,100%{transform:translate(0)}94%{transform:translate(4px,-1px)}95%{transform:translate(-3px,1px)}97%{transform:translate(0)}}
+
+.hero-role{font-family:'Orbitron',monospace;font-size:clamp(9px,1.4vw,13px);color:var(--muted);letter-spacing:0.22em;margin:18px 0;}
+
+/* animated divider */
+.hero-divider{width:120px;height:1px;margin:0 auto 28px;position:relative;background:linear-gradient(90deg,transparent,var(--v),transparent);}
+.hero-divider::before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--v3);border-radius:50%;box-shadow:0 0 10px var(--v3);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(1.6);opacity:0.5}}
+
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:36px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* badge row */
+.badge-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px;}
+.badge{font-family:'Share Tech Mono',monospace;font-size:10px;padding:6px 14px;border:1px solid var(--border2);color:var(--faint);letter-spacing:0.1em;background:rgba(168,85,247,0.05);clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .25s;}
+.badge:hover{border-color:var(--v);color:var(--v3);background:rgba(168,85,247,0.12);}
+
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-v{font-family:'Share Tech Mono',monospace;font-size:12px;padding:14px 32px;background:linear-gradient(135deg,var(--v2),var(--v));color:#fff;text-decoration:none;letter-spacing:0.08em;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .3s;display:inline-block;position:relative;overflow:hidden;}
+.btn-v::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--v),var(--pink));opacity:0;transition:opacity .3s;}
+.btn-v:hover::before{opacity:1;}
+.btn-v span{position:relative;z-index:1;}
+.btn-ghost{font-family:'Share Tech Mono',monospace;font-size:12px;padding:14px 32px;border:1px solid var(--border2);color:var(--text);text-decoration:none;letter-spacing:0.08em;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .3s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--v);color:var(--v3);}
+
+/* scroll hint */
+.scroll-hint{margin-top:56px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:0.15em;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,var(--v2),transparent);animation:scrolldown 2s infinite;}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* STATS */
+.stats-row{position:relative;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat-cell{padding:28px 16px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .3s;cursor:default;}
+.stat-cell:last-child{border-right:none;}
+.stat-cell::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--v2),var(--cyan));transform:scaleX(0);transition:transform .4s;transform-origin:left;}
+.stat-cell:hover{background:rgba(168,85,247,0.07);}
+.stat-cell:hover::after{transform:scaleX(1);}
+.stat-n{font-family:'Orbitron',monospace;font-size:30px;font-weight:900;background:linear-gradient(135deg,var(--v3),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.stat-l{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--faint);letter-spacing:0.12em;margin-top:6px;}
+@media(max-width:500px){.stats-row{grid-template-columns:1fr 1fr;}.stat-cell:nth-child(2){border-right:none;}.stat-cell:nth-child(3){border-top:1px solid var(--border);}.stat-cell:nth-child(4){border-top:1px solid var(--border);border-right:none;}}
+
+/* SECTIONS */
+section{position:relative;z-index:10;}
+.sec{max-width:1100px;margin:0 auto;padding:72px 24px;}
+.sec-tag{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--v);letter-spacing:0.2em;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.sec-title{font-family:'Orbitron',monospace;font-size:clamp(20px,2.8vw,34px);font-weight:900;margin-bottom:44px;letter-spacing:0.02em;}
+
+/* SKILL CARDS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;}
+.skill-card{position:relative;padding:26px;overflow:hidden;background:var(--card);border:1px solid var(--border);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s;cursor:default;}
+.holo{position:absolute;inset:0;background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(34,211,238,0.06) 40%,rgba(236,72,153,0.08));opacity:0;transition:opacity .35s;pointer-events:none;}
+.shimmer{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent);transition:left .7s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+.skill-card:hover{transform:translateY(-7px) scale(1.01);border-color:var(--v);}
+.skill-card:hover .holo{opacity:1;}
+.skill-card:hover .shimmer{left:160%;}
+.corner{position:absolute;width:13px;height:13px;border-color:var(--v);border-style:solid;opacity:0.35;transition:all .3s;}
+.skill-card:hover .corner{opacity:1;border-color:var(--cyan);}
+.tl{top:7px;left:7px;border-width:1.5px 0 0 1.5px;}
+.tr{top:7px;right:7px;border-width:1.5px 1.5px 0 0;}
+.bl{bottom:7px;left:7px;border-width:0 0 1.5px 1.5px;}
+.br{bottom:7px;right:7px;border-width:0 1.5px 1.5px 0;}
+.sk-icon{width:42px;height:42px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border2);background:rgba(168,85,247,0.08);transition:all .3s;}
+.skill-card:hover .sk-icon{border-color:var(--v);background:rgba(168,85,247,0.18);box-shadow:0 0 18px rgba(168,85,247,0.22);}
+.sk-icon svg{width:22px;height:22px;stroke:var(--v3);fill:none;stroke-width:1.5;transition:stroke .3s;}
+.skill-card:hover .sk-icon svg{stroke:var(--cyan);}
+.sk-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:10px;}
+.sk-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.sk-tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 8px;border:1px solid var(--border2);color:var(--faint);letter-spacing:0.06em;transition:all .25s;}
+.skill-card:hover .sk-tag{border-color:rgba(168,85,247,0.4);color:var(--v3);}
+
+/* EXPERIENCE */
+.exp-bg{background:rgba(11,8,24,0.6);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.exp-list{display:flex;flex-direction:column;}
+.exp-item{display:grid;grid-template-columns:160px 1fr;gap:40px;padding:36px 0;border-bottom:1px solid var(--border);position:relative;transition:background .2s;}
+.exp-item:last-child{border-bottom:none;}
+.exp-item:hover{background:rgba(168,85,247,0.03);}
+.exp-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--v2),transparent);opacity:0;transition:opacity .3s;}
+.exp-item:hover::before{opacity:1;}
+@media(max-width:600px){.exp-item{grid-template-columns:1fr;gap:10px;}}
+.exp-date{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:0.1em;line-height:1.7;margin-bottom:8px;}
+.exp-co{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--v3);letter-spacing:0.1em;margin-bottom:4px;}
+.exp-loc{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--faint);}
+.exp-role{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;margin-bottom:14px;letter-spacing:0.04em;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.exp-bullets li{font-size:14px;color:var(--muted);line-height:1.7;padding-left:18px;position:relative;}
+.exp-bullets li::before{content:'▶';position:absolute;left:0;color:var(--v2);font-size:9px;top:5px;}
+.exp-bullets strong{color:var(--v3);}
+
+/* CERT CARDS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;}
+.cert-card{position:relative;background:var(--card);border:1px solid var(--border);padding:16px 18px;display:flex;align-items:flex-start;gap:14px;overflow:hidden;transition:all .3s;cursor:default;}
+.cert-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--v2),var(--pink),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.cert-card::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(168,85,247,0.06),transparent);opacity:0;transition:opacity .3s;pointer-events:none;}
+.cert-card:hover{border-color:var(--v);transform:translateX(5px);}
+.cert-card:hover::after{transform:scaleX(1);}
+.cert-card:hover::before{opacity:1;}
+.cert-ico{width:32px;height:32px;flex-shrink:0;background:rgba(168,85,247,0.1);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.cert-card:hover .cert-ico{background:rgba(168,85,247,0.22);border-color:var(--v);box-shadow:0 0 12px rgba(168,85,247,0.22);}
+.cert-ico svg{width:15px;height:15px;stroke:var(--v3);fill:none;stroke-width:1.5;}
+.cert-name{font-size:13px;line-height:1.4;color:var(--text);}
+
+/* EDU CARDS */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+.edu-card{background:var(--card);border:1px solid var(--border);padding:28px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.22,1,.36,1);cursor:default;}
+.edu-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(168,85,247,0.1),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none;}
+.edu-card:hover{border-color:var(--v);transform:translateY(-6px);}
+.edu-card:hover::before{opacity:1;}
+.edu-glow{position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--v),var(--pink));transition:box-shadow .3s;}
+.edu-card:hover .edu-glow{box-shadow:0 0 12px var(--v);}
+.edu-deg{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--v);letter-spacing:0.22em;margin-bottom:10px;}
+.edu-school{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;margin-bottom:8px;letter-spacing:0.04em;}
+.edu-field{font-size:14px;color:var(--muted);}
+.edu-year{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--faint);margin-top:12px;}
+
+/* CONTACT */
+.contact-wrap{background:rgba(11,8,24,0.8);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.contact-wrap::before{content:'';position:absolute;top:-250px;right:-250px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,0.07),transparent 70%);pointer-events:none;}
+.contact-inner{max-width:1100px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media(max-width:700px){.contact-inner{grid-template-columns:1fr;gap:40px;}}
+.contact-title{font-family:'Orbitron',monospace;font-size:clamp(20px,3.5vw,40px);font-weight:900;line-height:1.05;margin-bottom:14px;letter-spacing:0.02em;}
+.contact-title em{font-style:normal;color:var(--v3);}
+.contact-sub{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+.contact-links{display:flex;flex-direction:column;gap:11px;}
+.c-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);padding:13px 16px;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.c-link::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--v),var(--v2));transform:scaleY(0);transition:transform .3s;}
+.c-link::after{content:'';position:absolute;inset:0;background:rgba(168,85,247,0.05);opacity:0;transition:opacity .3s;pointer-events:none;}
+.c-link:hover{border-color:var(--v);color:var(--v3);}
+.c-link:hover::before{transform:scaleY(1);}
+.c-link:hover::after{opacity:1;}
+.c-link svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;flex-shrink:0;position:relative;z-index:1;}
+.c-link-text{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:0.06em;position:relative;z-index:1;}
+
+/* FOOTER */
+footer{padding:26px 24px;text-align:center;border-top:1px solid var(--border);position:relative;z-index:10;}
+footer p{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:0.12em;}
+footer span{color:var(--v3);}
+
+@media(max-width:600px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">USR://MADALA</div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certs">Certs</a>
+      <a href="#education">Education</a>
+    </div>
+    <a href="mailto:Udaymadala01@gmail.com" class="nav-cta">CONTACT</a>
+  </div>
+</nav>
+
+<!-- HERO — centered, no terminal -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">SECURITY ENGINEER // JACKSONVILLE, FL</div>
+    <h1 class="hero-name">
+      <div class="l1">Uday Sai</div>
+      <div class="l2"><span class="glitch" data-text="Ram Madala">Ram Madala</span></div>
+    </h1>
+    <div class="hero-role">IAM &nbsp;·&nbsp; SIEM &nbsp;·&nbsp; CLOUD SECURITY &nbsp;·&nbsp; AI DEFENSE</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">If your organization got breached tomorrow, I'm the person you'd want already on your team. 4+ years securing systems across healthcare, enterprise IT, and managed security environments — at the intersection of identity, detection, and response.</p>
+    <div class="badge-row">
+      <span class="badge">SPLUNK</span>
+      <span class="badge">ARCSIGHT</span>
+      <span class="badge">ZERO TRUST</span>
+      <span class="badge">PYTHON</span>
+      <span class="badge">HIPAA</span>
+      <span class="badge">AI SECURITY</span>
+      <span class="badge">RED TEAMING</span>
+      <span class="badge">POWERSHELL</span>
+    </div>
+    <div class="hero-btns">
+      <a href="mailto:Udaymadala01@gmail.com" class="btn-v"><span>Get In Touch</span></a>
+      <a href="https://www.linkedin.com/in/uday-sai-rammadala-468623229" class="btn-ghost" target="_blank">LinkedIn →</a>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-arrow"></div>
+      SCROLL
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-cell"><div class="stat-n">4+</div><div class="stat-l">YRS EXPERIENCE</div></div>
+  <div class="stat-cell"><div class="stat-n">30%</div><div class="stat-l">PHISHING REDUCED</div></div>
+  <div class="stat-cell"><div class="stat-n">22%</div><div class="stat-l">DETECTION UP</div></div>
+  <div class="stat-cell"><div class="stat-n">MS</div><div class="stat-l">CYBERSECURITY</div></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec">
+    <div class="sec-tag">01 // CORE CAPABILITIES</div>
+    <h2 class="sec-title">What I Do</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="sk-name">Identity & Access Mgmt</div>
+        <div class="sk-desc">Architecting IAM systems that enforce least-privilege access and eliminate unauthorized entry across complex enterprise environments.</div>
+        <div class="sk-tags"><span class="sk-tag">IAM ARCH</span><span class="sk-tag">MFA</span><span class="sk-tag">ZERO TRUST</span><span class="sk-tag">RBAC</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="sk-name">SIEM & Threat Detection</div>
+        <div class="sk-desc">Deploying and tuning Splunk, ArcSight, and Q-Radar for real-time detection, cutting MTTR across managed security environments.</div>
+        <div class="sk-tags"><span class="sk-tag">SPLUNK</span><span class="sk-tag">ARCSIGHT</span><span class="sk-tag">Q-RADAR</span><span class="sk-tag">IR</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="sk-name">Cloud Security</div>
+        <div class="sk-desc">Securing cloud infrastructure with enforced baselines, patch management, and continuous monitoring to reduce attack surface at scale.</div>
+        <div class="sk-tags"><span class="sk-tag">CLOUD IAM</span><span class="sk-tag">PATCH MGMT</span><span class="sk-tag">COMPLIANCE</span><span class="sk-tag">VPN</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="sk-name">AI-Augmented Security</div>
+        <div class="sk-desc">Applying AI and automation to close detection gaps, accelerate threat hunting, and outpace evolving attacker techniques before breaches occur.</div>
+        <div class="sk-tags"><span class="sk-tag">AI SEC</span><span class="sk-tag">RED TEAM</span><span class="sk-tag">BLUE TEAM</span><span class="sk-tag">COPILOT</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="sk-name">Security Automation</div>
+        <div class="sk-desc">Writing Python and PowerShell scripts to automate monitoring, enable proactive threat hunting, and reduce manual overhead across the SOC.</div>
+        <div class="sk-tags"><span class="sk-tag">PYTHON</span><span class="sk-tag">POWERSHELL</span><span class="sk-tag">SQL</span><span class="sk-tag">SDLC</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="holo"></div><div class="shimmer"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="sk-name">Compliance & Risk</div>
+        <div class="sk-desc">Leading HIPAA assessments, DRP/BCP planning, and security audits that systematically cut vulnerabilities and protect sensitive enterprise data.</div>
+        <div class="sk-tags"><span class="sk-tag">HIPAA</span><span class="sk-tag">RISK</span><span class="sk-tag">DRP/BCP</span><span class="sk-tag">AUDIT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-bg">
+  <div class="sec">
+    <div class="sec-tag">02 // WORK HISTORY</div>
+    <h2 class="sec-title">Experience</h2>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">OCT 2024 — PRESENT</div>
+          <div class="exp-co">HEMARUS LLC</div>
+          <div class="exp-loc">Jacksonville, FL</div>
+        </div>
+        <div>
+          <div class="exp-role">Cyber Security Engineer</div>
+          <ul class="exp-bullets">
+            <li>Led IAM architecture across internal systems and databases, <strong>enhancing access controls</strong> and reducing unauthorized access incidents.</li>
+            <li>Deployed and managed a <strong>Splunk SIEM platform</strong> for real-time threat detection, achieving faster alert response and reduced breach exposure.</li>
+            <li>Designed phishing simulation programs resulting in a <strong>30% reduction</strong> in employee susceptibility to social engineering attacks.</li>
+            <li>Improved <strong>HIPAA compliance</strong> through comprehensive risk assessments and security controls, reducing vulnerabilities by 10%.</li>
+            <li>Contributed to Disaster Recovery (DRP) and Business Continuity Plans (BCP) to ensure operational resilience.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">DEC 2023 — OCT 2024</div>
+          <div class="exp-co">McAfee</div>
+          <div class="exp-loc">United States</div>
+        </div>
+        <div>
+          <div class="exp-role">Security Analyst</div>
+          <ul class="exp-bullets">
+            <li>Monitored network traffic using <strong>Splunk and ArcSight SIEM</strong>, improving threat detection rate by 22%.</li>
+            <li>Implemented <strong>MFA</strong> for all remote access points, significantly reducing unauthorized access attempts.</li>
+            <li>Developed and maintained security protocols to protect sensitive data and decrease potential breach incidents.</li>
+            <li>Collaborated with technical teams on risk identification and remediation, staying current with cybersecurity intelligence.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">SEP 2022 — JUN 2024</div>
+          <div class="exp-co">Aramark</div>
+          <div class="exp-loc">United States</div>
+        </div>
+        <div>
+          <div class="exp-role">System Administrator</div>
+          <ul class="exp-bullets">
+            <li>Administered and secured enterprise systems, enforcing <strong>security baselines</strong> across endpoints for a large-scale organization.</li>
+            <li>Managed full user account lifecycle with <strong>least-privilege access</strong> principles consistently applied across the environment.</li>
+            <li>Implemented automated backup protocols and disaster recovery readiness procedures.</li>
+            <li>Enforced <strong>patch management</strong> and software installation policies to reduce attack surface and maintain compliance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-date">FEB 2021 — JUN 2022</div>
+          <div class="exp-co">HCLTech</div>
+          <div class="exp-loc">India</div>
+        </div>
+        <div>
+          <div class="exp-role">Information Security Analyst</div>
+          <ul class="exp-bullets">
+            <li>Investigated security incidents with <strong>Splunk and Q-Radar</strong>, decreasing average incident response time and mitigating breaches.</li>
+            <li>Automated security monitoring using <strong>Python and PowerShell</strong> to enable proactive threat hunting and improve efficiency.</li>
+            <li>Integrated security best practices into the SDLC, achieving a <strong>25% reduction</strong> in vulnerabilities within new applications.</li>
+            <li>Conducted regular security assessments and audits to identify and remediate system vulnerabilities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="sec">
+    <div class="sec-tag">03 // CREDENTIALS</div>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="cert-name">CompTIA Security+</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="cert-name">CompTIA Network+</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="cert-name">AI in Cybersecurity: Future of Red & Blue Teaming</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="cert-name">The Cybersecurity Threat Landscape</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="cert-name">Cybersecurity Awareness: Terminology</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="cert-name">Cybersecurity Foundations</div></div>
+      <div class="cert-card"><div class="cert-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="cert-name">Microsoft Copilot for Security</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="exp-bg">
+  <div class="sec">
+    <div class="sec-tag">04 // ACADEMIC BACKGROUND</div>
+    <h2 class="sec-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-glow"></div>
+        <div style="padding-left:16px;">
+          <div class="edu-deg">MASTER'S DEGREE</div>
+          <div class="edu-school">Cal State Dominguez Hills</div>
+          <div class="edu-field">Computer & Information Systems Security / Information Assurance</div>
+          <div class="edu-year">Aug 2022 – May 2024</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-glow"></div>
+        <div style="padding-left:16px;">
+          <div class="edu-deg">BACHELOR'S DEGREE</div>
+          <div class="edu-school">JNTU Kakinada</div>
+          <div class="edu-field">Electrical, Electronics & Communications Engineering</div>
+          <div class="edu-year">Aug 2017 – Aug 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-wrap">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-title">Let's Build Something <em>Secure</em></h2>
+      <p class="contact-sub">Open to roles in security engineering, IAM, SIEM, or AI-augmented defense. I respond to every relevant message.</p>
+      <a href="mailto:Udaymadala01@gmail.com" class="btn-v"><span>Send Message →</span></a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:Udaymadala01@gmail.com" class="c-link"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="c-link-text">Udaymadala01@gmail.com</span></a>
+      <a href="tel:+15627139902" class="c-link"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.46-.46a2 2 0 0 1 2.1-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="c-link-text">+1 (562) 713-9902</span></a>
+      <a href="https://www.linkedin.com/in/uday-sai-rammadala-468623229" class="c-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="c-link-text">linkedin.com/in/uday-sai-rammadala</span></a>
+      <a href="https://bold.pro/my/udaysairam-madala" class="c-link" target="_blank"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="c-link-text">bold.pro/my/udaysairam-madala</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built for <span>Uday Sai Ram Madala</span> &nbsp;·&nbsp; Security Engineer &nbsp;·&nbsp; Jacksonville, FL &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+(function(){
+  const canvas=document.getElementById('particles');
+  const ctx=canvas.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function mkPt(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.2+.3,a:Math.random()*.5+.15};}
+  for(let i=0;i<90;i++)pts.push(mkPt());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(168,85,247,'+p.a*.28+')';ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle='rgba(124,58,237,'+(1-d/120)*.09+')';ctx.lineWidth=.5;ctx.stroke();}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
